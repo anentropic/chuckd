@@ -34,7 +34,7 @@ jobs:
       # then publish ("un-draft") it at the end
       - name: Create draft GitHub release
         id: create-release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ steps.tag-name.outputs.version }}
           name: ${{ steps.tag-name.outputs.version }}
@@ -57,7 +57,7 @@ jobs:
           - os: ubuntu-24.04-arm  # ARM64 runner
             platform-name: Linux-aarch64
     steps:
-      - uses: graalvm/setup-graalvm@v1.6.10
+      - uses: graalvm/setup-graalvm@v1.6.11
         with:
           java-version: '21'
           distribution: 'graalvm'
@@ -75,7 +75,7 @@ jobs:
         run: (cd ./app/build/native/nativeCompile/ && tar -czvf ${{ steps.name-artifact.outputs.name }} chuckd)
 
       - name: Upload release asset
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: ${{ needs.draft-github-release.outputs.version }}
           files: ./app/build/native/nativeCompile/${{ steps.name-artifact.outputs.name }}

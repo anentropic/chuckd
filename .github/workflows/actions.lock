@@ -11,8 +11,8 @@ workflows:
         - 'docker/setup-buildx-action@v4.4.1'
         - 'docker/setup-qemu-action@v4.4.0'
         - 'eregon/publish-release@v1.0.6'
-        - 'graalvm/setup-graalvm@v1.6.10'
-        - 'softprops/action-gh-release@v3.0.4'
+        - 'graalvm/setup-graalvm@v1.6.11'
+        - 'softprops/action-gh-release@v3.0.5'
     '.github/workflows/claude-review.yml': []
     '.github/workflows/dependabot-automerge.yml':
         - 'actions/create-github-app-token@v3.4.0'
@@ -23,13 +23,13 @@ workflows:
     '.github/workflows/test-build.yml':
         - 'actions/checkout@v7.0.1'
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
-        - 'graalvm/setup-graalvm@v1.6.10'
+        - 'graalvm/setup-graalvm@v1.6.11'
         - 'mig4/setup-bats@v1.2.0'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/weekly-build.yml':
         - 'actions/checkout@v7.0.1'
-        - 'graalvm/setup-graalvm@v1.6.10'
+        - 'graalvm/setup-graalvm@v1.6.11'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -81,9 +81,9 @@ dependencies:
         commit: 'sha1-01df127f5e9a3c26935118e22e738d95b59d10ce'
         owner_id: 168854
         repo_id: 239022338
-    'graalvm/setup-graalvm@v1.6.10':
-        ref: 'v1.6.10'
-        commit: 'sha1-60e76998d25690099182b796e99b8804da582d90'
+    'graalvm/setup-graalvm@v1.6.11':
+        ref: 'v1.6.11'
+        commit: 'sha1-aa9f8f0403ea5923f3136e7d965d41f98c28ac37'
         owner_id: 10176827
         repo_id: 443997241
     'mig4/setup-bats@v1.2.0':
@@ -91,8 +91,8 @@ dependencies:
         commit: 'sha1-af9a00deb21b5d795cabfeaa8d9060410377686d'
         owner_id: 42101611
         repo_id: 217765165
-    'softprops/action-gh-release@v3.0.4':
-        ref: 'v3.0.4'
-        commit: 'sha1-8a0cd651e5b2365bd640854a3fa5dfc70e4875f3'
+    'softprops/action-gh-release@v3.0.5':
+        ref: 'v3.0.5'
+        commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
         owner_id: 2242
         repo_id: 204253808
