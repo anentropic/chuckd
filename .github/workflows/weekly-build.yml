@@ -21,7 +21,11 @@ jobs:
 
       - name: Build & test with Gradle
         id: build
-        run: ./gradlew build 2>&1 | tee build-output.txt
+        # pipefail: without it the step takes tee's exit status, so a failed build
+        # never marks the step failed and the issue below is never opened.
+        run: |
+          set -o pipefail
+          ./gradlew build 2>&1 | tee build-output.txt
         continue-on-error: true
 
       - name: Open issue for Copilot on failure

@@ -60,13 +60,17 @@ unset _JAVA_OPTIONS
   [ "$status" -eq 0 ]
 }
 
-@test "glob mode, two matches -> runs comparison" {
+@test "glob mode, two matches -> compares them in natural order" {
+  # v9 -> v10 is incompatible under BACKWARD; v10 -> v9 (lexical order) is compatible,
+  # so exit 1 shows that a comparison ran and that natural order picked v10 as the new schema.
   tmpdir=$(mktemp -d)
-  cp "${res_path}/jsonschema/person-narrowed.json" "${tmpdir}/person-v1.json"
-  cp "${res_path}/jsonschema/person-base.json" "${tmpdir}/person-v2.json"
+  cp "${res_path}/jsonschema/person-base.json" "${tmpdir}/person-v9.json"
+  cp "${res_path}/jsonschema/person-narrowed.json" "${tmpdir}/person-v10.json"
   run "${bin_path}/chuckd" -c BACKWARD "${tmpdir}/person-*.json"
   rm -rf "${tmpdir}"
-  [ "$status" -eq 0 ]
+  [ "$status" -eq 1 ]
+  [[ "$output" = *"Previous: ${tmpdir}/person-v9.json"* ]]
+  [[ "$output" = *"New:      ${tmpdir}/person-v10.json"* ]]
 }
 
 @test "quiet mode suppresses stderr metadata" {
