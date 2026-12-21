@@ -12,7 +12,7 @@ workflows:
         - 'docker/setup-qemu-action@v4.4.0'
         - 'eregon/publish-release@v1.0.6'
         - 'graalvm/setup-graalvm@v1.6.11'
-        - 'softprops/action-gh-release@v3.0.5'
+        - 'softprops/action-gh-release@v3.0.6'
     '.github/workflows/claude-review.yml': []
     '.github/workflows/dependabot-automerge.yml':
         - 'actions/create-github-app-token@v3.4.0'
@@ -91,8 +91,8 @@ dependencies:
         commit: 'sha1-af9a00deb21b5d795cabfeaa8d9060410377686d'
         owner_id: 42101611
         repo_id: 217765165
-    'softprops/action-gh-release@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
+    'softprops/action-gh-release@v3.0.6':
+        ref: 'v3.0.6'
+        commit: 'sha1-76df9a0d4636bcedaa4271df5a97749b18adabf5'
         owner_id: 2242
         repo_id: 204253808
